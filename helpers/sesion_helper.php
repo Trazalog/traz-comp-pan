@@ -416,3 +416,35 @@ if(!function_exists('validarSesion')){
     }
 
 }
+if (!function_exists('es_superusuario')) {
+
+    /**
+     * Copia de es_superusuario() de traz-tools (application/helpers/sesion_helper.php).
+     *
+     * Este módulo trae su propia copia de sesion_helper.php y, dentro de sus
+     * controladores, HMVC carga esta copia en lugar de la de Tools. Sin esta
+     * función, application/models/core/Valores.php de Tools (que la usa desde
+     * REQ-002) corta las pantallas de Herramientas con "Call to undefined
+     * function es_superusuario()".
+     *
+     * Si Tools ya la definió, no se redefine. Mantener igual a la de Tools.
+     *
+     * @param string $email Correo a comprobar.
+     * @return bool
+     */
+    function es_superusuario($email)
+    {
+        if ($email === null || trim($email) === '' || !defined('TOOLS_ADMIN_USER')) {
+            return false;
+        }
+
+        $correos = explode(',', TOOLS_ADMIN_USER);
+        foreach ($correos as $correo) {
+            if (strcasecmp(trim($correo), trim($email)) === 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
